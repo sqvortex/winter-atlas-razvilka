@@ -1,0 +1,71 @@
+/* Май — два вечера и воспоминание о ночи на 7 мая */
+.stop .may-gifts{
+  top:calc(var(--safe-t) + 82px);bottom:calc(var(--safe-b) + 86px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(7px,2vh,20px);padding:4px 12px;
+}
+.may-gifts .bday__date,.may-gifts .bday__line,.may-gifts .bday__cap,.may-gifts .gift-hint{
+  position:static;inset:auto;text-align:center
+}
+.may-gifts .bday__date{order:-1;font:500 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:#87324b}
+.may-gifts .bday__line{font-size:clamp(19px,5.75vw,25px);text-wrap:balance;min-height:2.5em}
+.may-gifts svg{position:static;transform:none;width:min(100%,400px);height:auto;max-height:53%;aspect-ratio:393/330;overflow:visible}
+.may-gifts .gift-hint{min-height:22px}
+.may-gifts .gift-hint[hidden]{display:block;visibility:hidden}
+.may-gifts .bx .lid{transition:transform .65s cubic-bezier(.24,.76,.22,1)}
+.may-gifts .bx.is-unwrapped .lid{transform:translateY(-42px) rotate(-8deg)}
+.may-gifts .bx#b2.is-unwrapped .lid{transform:translateY(-38px) rotate(7deg)}
+.may-gifts .may-inside{fill:var(--thread);opacity:0;transform:translateY(12px);transition:opacity .4s .12s,transform .52s .12s}
+.may-gifts .is-unwrapped .may-inside{opacity:1;transform:translateY(0)}
+.may-gifts .bx:focus-visible{outline:2px solid var(--thread)}
+.mn-pad.scene__pad{padding:0 10px}
+.mn-page{min-height:100%;margin:auto;max-width:436px;padding:5px 0 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vh,15px)}
+.mn-page h2{color:#383449;font:400 clamp(23px,6.35vw,29px)/1.14 var(--serif);text-align:center}
+.mn-page .page__date{margin:0;color:#83364a;letter-spacing:.085em}
+.mn-houses{width:min(100%,46vh)}
+.mn-sky{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #5028151c)}
+.mn-cities{display:grid;grid-template-columns:46% 46%;justify-content:space-between;font:italic 400 clamp(13px,3.8vw,16px)/1.2 var(--serif);color:#4b485b;text-align:center}
+.mn-whole,.mn-cities span{white-space:nowrap}
+.mn-cities span{justify-self:center}
+.mn-night,.mn-sky .mn-shade,.mn-close .mn-light{opacity:0}
+.mn-dusk .mn-night{opacity:1}
+.mn-close .mn-shade{opacity:.34}
+.mn-thread{visibility:hidden}
+.mn-dialog{margin:0;padding:0 8px;list-style:none;width:min(100%,390px);display:grid;gap:4px}
+.mn-dialog li{width:fit-content;max-width:100%;display:flex;align-items:baseline;gap:10px;opacity:0}
+.mn-dialog li:nth-child(even){justify-self:end;flex-direction:row-reverse}
+.mn-dialog small{font:500 11px/1.35 var(--sans);color:#715563;white-space:nowrap}
+.mn-dialog span{font:400 clamp(17px,4.65vw,20px)/1.45 var(--serif)}
+.mn-dialog .mn-said{opacity:1}
+.mn-dialog li:nth-child(n+3) span{color:#843449}
+.mn-final{font:italic 400 clamp(17px,4.65vw,20px)/1.4 var(--serif);text-align:center;text-wrap:balance;padding:7px 10px 0;opacity:0;max-width:385px}
+.mn-final em{color:#83364a}
+.mn-written .mn-final{opacity:1}
+.mn-dusk{background:linear-gradient(180deg,#bbbad865,#eed6cd42 43%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .mn-night{transition:opacity 5.4s ease-in-out}
+ .mn-light,.mn-shade{transition:opacity 1.65s ease-in-out}
+ .mn-dialog .mn-said{animation:mn-rise .75s both}
+ .mn-written .mn-final{animation:mn-rise 1.15s both}
+ @keyframes mn-rise{from{opacity:0;transform:translateY(5px)}}
+}
+@media(max-height:700px){
+ .mn-page{gap:6px;padding-block:2px 6px}
+ .mn-page h2{font-size:22px}
+ .mn-houses{width:min(98%,42vh)}
+ .mn-dialog{gap:2px}
+ .mn-dialog span,.mn-final{font-size:16px;line-height:1.28}
+ .mn-dialog small{font-size:10px}
+ .mn-final{padding:4px 6px 0}
+ .may-gifts .bday__cap{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .may-gifts .bx .lid,.may-gifts .may-inside{transition:none}
+}
+
+@media(max-height:600px){
+ .mn-cities{font-size:12px}
+ .mn-page{gap:4px;padding-block:2px}
+ .mn-houses{width:min(97%,41vh)}
+ .mn-final{font-size:15.5px;line-height:1.26;padding-top:2px}
+}

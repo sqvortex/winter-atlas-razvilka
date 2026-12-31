@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru" class="is-starting">
+<head>
+<meta charset="utf-8">
+<!-- Компьютер (07.12): на широком экране с мышью сайт открывается в рамке телефона (desk.html), а не растягивается -->
+<script>try{if(window.top===window&&!/[?&](inframe|noframe)(=|&|$)/.test(location.search)&&innerWidth>=760&&matchMedia('(hover: hover) and (pointer: fine)').matches)location.replace('desk.html'+location.search+location.hash)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF2F1">
+<title>Путь друг к другу</title>
+<style>
+  html.is-starting { background: #f2e8d9; }
+  .is-starting #lock, .is-starting #app { visibility: hidden !important; }
+  #lock.no-spruce::before, #lock.no-spruce::after { background-image: none; }
+  #startup {
+    position: fixed; inset: 0; z-index: 2147483647;
+    display: grid; place-content: center; justify-items: center; gap: 14px;
+    background: #f2e8d9; color: #801e33; text-align: center;
+    font: 400 14px/1.4 system-ui, sans-serif;
+    transition: opacity .42s ease, visibility 0s linear .42s;
+  }
+  #startup svg { display: block; width: 43px; height: 43px; animation: startup-turn 2.8s linear infinite; }
+  #startup.is-done { opacity: 0; visibility: hidden; }
+  #startup.is-done svg { animation: none; }
+  #startup.is-failed svg, #startup.is-failed [role="status"] { display: none; }
+  #startup a { color: inherit; }
+  @keyframes startup-turn { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) {
+    #startup { transition: none; }
+    #startup svg { animation: none; }
+  }
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23EEF2F1'/><g transform='rotate(0 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%23B0213A'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%23B0213A' stroke-width='3' stroke-linecap='round'/></g><g transform='rotate(60 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%231E2C40'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%231E2C40' stroke-width='3' stroke-linecap='round'/></g><g transform='rotate(120 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%231E2C40'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%231E2C40' stroke-width='3' stroke-linecap='round'/></g><g transform='rotate(180 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%231E2C40'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%231E2C40' stroke-width='3' stroke-linecap='round'/></g><g transform='rotate(240 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%231E2C40'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%231E2C40' stroke-width='3' stroke-linecap='round'/></g><g transform='rotate(300 50 50)'><path d='M50 50L44.5 38L50 10L55.5 38Z' fill='%231E2C40'/><path d='M50 10L55.5 38L50 50Z' fill='%23000' opacity='.18'/><path d='M50 26l-8-6M50 26l8-6' stroke='%231E2C40' stroke-width='3' stroke-linecap='round'/></g><circle cx='50' cy='50' r='5' fill='%23EEF2F1' stroke='%231E2C40' stroke-width='2.5'/></svg>">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+</head>
+<body>
+<div id="startup">
+  <svg viewBox="0 0 44 44" aria-hidden="true">
+    <path d="M37 18C40 27 32 37 22 37C12 37 6 30 7 22C8 13 17 7 25 9C31 10 34 14 35 18"
+          fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+  </svg>
+  <span role="status">Загрузка…</span>
+  <p id="startup-error" hidden>Не удалось загрузить сайт. <a href="">Повторить</a></p>
+  <noscript><style>#startup svg, #startup [role="status"] { display: none; }</style>Для открытия сайта нужен JavaScript.</noscript>
+</div>
+<!-- Жесты Лизы остаются на сайте: браузер Telegram не тянет окно вниз, не сворачивает его и не сдвигает страницу.
+     Листаются только блоки со своей прокруткой (длинное письмо), и только пока им есть куда листать. -->
+<script>
+(() => {
+  const opt = { passive: false };
+  const canScroll = (n, dy) => {
+    for (; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) {
+        if (dy > 0) { if (n.scrollTop > 0) return true; }
+        else if (dy < 0) { if (n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true; }
+        else return true;
+      }
+    }
+    return false;
+  };
+  let py = 0;
+  document.addEventListener('touchstart', (e) => { if (e.touches.length === 1) py = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!e.cancelable) return;
+    // Allow native zoom and panning while magnified. Keep the single-touch scroll lock at 1×.
+    if (e.touches.length !== 1 || window.visualViewport?.scale > 1.01) return;
+    const y = e.touches[0].clientY, dy = y - py; py = y;
+    if (!canScroll(e.target, dy)) e.preventDefault();
+  }, opt);
+  // если сайт откроют как мини-приложение Telegram: развернуть и отключить закрытие свайпом вниз
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { try { if (tg.expand) tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) { /* старая версия Telegram */ } }
+})();
+</script>
+<!-- Body stylesheets allow the inline splash to paint while the styles load. -->
+<link rel="stylesheet" href="styles.css?v=28.3">
+<link rel="stylesheet" href="stops/stops.css?v=31">
+<link rel="stylesheet" href="stops/december.css">
+<link rel="stylesheet" href="stops/january.css">
+<link rel="stylesheet" href="stops/february.css">
+<link rel="stylesheet" href="stops/march.css">
+<link rel="stylesheet" href="stops/april.css?v=26">
+<link rel="stylesheet" href="stops/lock.css?v=29">
+<link rel="stylesheet" href="stops/finale.css?v=32">
+<link rel="stylesheet" href="stops/fork.css">
+<link rel="stylesheet" href="stops/intro.css?v=29">
+<link rel="stylesheet" href="stops/music.css">
+<link rel="stylesheet" href="stops/thread.css">
+<link rel="stylesheet" href="stops/atlas.css">
+<link rel="stylesheet" href="stops/seasons.css?v=25">
+<link rel="stylesheet" href="stops/moments.css?v=25">
+<link rel="stylesheet" href="stops/november.css?v=25.1">
+<link rel="stylesheet" href="stops/may.css">
+<link rel="stylesheet" href="stops/june.css">
+<link rel="stylesheet" href="stops/memory-atlas.css">
+<!-- Вход по слову: замёрзший компас ищет её (stops/lock.js) -->
+<div id="lock" inert role="dialog" aria-modal="true" aria-labelledby="lkQ">
+  <svg class="lk-grat" aria-hidden="true"></svg>
+  <div class="lk-grain" aria-hidden="true"></div>
+  <svg class="lk-cmp" aria-hidden="true"></svg>
+  <div class="lk-head">
+    <p class="lk-kicker">Компас для двоих</p>
+    <h1 class="lk-q" id="lkQ">Назови себя <em>так, как я часто тебя называл…</em> и&nbsp;компас найдёт тебя</h1>
+  </div>
+  <div class="lk-word" aria-hidden="true"></div>
+  <div class="lk-foot">
+    <p class="lk-msg" aria-live="polite"></p>
+    <button class="lk-btn" type="button">Открыть</button>
+  </div>
+  <input class="lk-input" type="text" aria-label="Назови себя так, как я часто тебя называл… и компас найдёт тебя" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="16">
+</div>
+<div id="app" inert class="is-overview">
+  <svg id="map" aria-hidden="true"></svg>
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Обзор: лист атласа -->
+  <header class="intro">
+    <h1 class="intro__title">Путь<br><em>друг к&nbsp;другу</em></h1>
+    <p class="intro__sub">Декабрь 2025 — ноябрь 2026</p>
+  </header>
+
+  <section class="legend" aria-label="Расстояние">
+    <div class="scale">
+      <div class="scale__num"><span id="kmCount">0</span><span class="scale__unit">км</span></div>
+      <svg class="scale__bar" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
+        <g class="scale__ticks"></g>
+        <rect class="scale__fill" x="0" y="8" width="0" height="5"/>
+        <rect class="scale__frame" x="0.5" y="8" width="299" height="5"/>
+      </svg>
+      <p class="scale__cap">по прямой от Нижнего Новгорода до&nbsp;Минска</p>
+    </div>
+    <button class="btn-start" id="btnStart" type="button" disabled>Начать путь</button>
+  </section>
+
+  <!-- Путь: картуш остановки -->
+  <div class="hud" aria-live="polite">
+    <div class="hud__km"><span id="hudKm">0</span> из 1 077 км</div>
+    <div class="hud__bar"><i id="hudBar"></i></div>
+  </div>
+
+  <section class="card" aria-label="Остановка">
+    <div class="card__inner">
+      <div id="postmark" aria-hidden="true"></div>
+      <p class="card__month" id="cardMonth">Декабрь 2025</p>
+      <h2 class="card__name" id="cardName">Первая искра</h2>
+      <button class="card__open" id="btnOpen" type="button" hidden>Открыть остановку</button>
+      <div class="card__nav">
+        <button class="navbtn" id="btnPrev" type="button" aria-label="Предыдущая остановка">
+          <svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+        </button>
+        <ol class="knots" id="knots" aria-label="Остановки"></ol>
+        <button class="navbtn" id="btnNext" type="button" aria-label="Следующая остановка">
+          <svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+      <p class="card__count" id="cardCount"></p>
+    </div>
+  </section>
+
+  <button class="btn-overview" id="btnOverview" type="button" aria-label="Показать весь путь">
+    <svg viewBox="0 0 24 24"><path d="M4 7.5 9 5l6 2.5L20 5v11.5L15 19l-6-2.5L4 19z"/><path d="M9 5v11.5M15 7.5V19"/></svg>
+  </button>
+</div>
+
+<script src="lib/anime.umd.min.js"></script>
+<script src="stops/post.js"></script>
+<script src="stops/thread.js"></script>
+<script src="stops/progress.js?v=21.1"></script>
+<script src="stops/lock.js?v=29"></script>
+<script src="map-data.js"></script>
+<script src="stops/moments.js?v=17"></script>
+<script src="stops/seasons.js"></script>
+<script src="stops/kit.js?v=26"></script>
+<script src="media/jan/words.js"></script>
+<script src="stops/january.js?v=26"></script>
+<script src="media/feb/words.js"></script>
+<script src="stops/february.js?v=26"></script>
+<script src="stops/march.js"></script>
+<script src="stops/december.js?v=26"></script>
+<script src="stops/april.js?v=18.3"></script>
+<script src="stops/may.js"></script>
+<script src="stops/june.js"></script>
+<script src="stops/fog.js"></script>
+<script src="stops/october.js"></script>
+<script src="media/nov/words.js"></script>
+<script src="stops/november.js?v=26"></script>
+<script src="stops/fork.js?v=20"></script>
+<script src="media/final/letter.js"></script>
+<script src="stops/star-iv.js"></script>
+<script src="stops/finale.js?v=32"></script>
+<script src="stops/music.js"></script>
+<script src="stops/guide.js"></script>
+<script src="stops/intro.js?v=21"></script>
+<script src="stops/memory-atlas.js"></script>
+<script src="app.js?v=28.3"></script>
+<script>
+(async () => {
+  const startup = document.getElementById('startup');
+  const lock = document.getElementById('lock');
+  const app = document.getElementById('app');
+  try {
+    if (getComputedStyle(app).position !== 'fixed' ||
+        (lock && getComputedStyle(lock).position !== 'fixed')) {
+      throw new Error('First-screen stylesheet unavailable');
+    }
+    const startIntro = lock ? await window.prepareLockScreen() : null;
+    if (!lock) {
+      app.getBoundingClientRect();
+      await document.fonts?.ready;
+      if (!document.querySelector('#map svg, #map g')) throw new Error('Atlas map unavailable');
+    }
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove('is-starting');
+      if (lock) lock.removeAttribute('inert');
+      (window.LOCK_GATE || Promise.resolve()).then(() => app.removeAttribute('inert'));
+      startIntro?.();
+      startup.classList.add('is-done');
+      startup.setAttribute('aria-hidden', 'true');
+    });
+  } catch (error) {
+    startup.classList.add('is-failed');
+    document.getElementById('startup-error').hidden = false;
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>

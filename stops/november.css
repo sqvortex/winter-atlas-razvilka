@@ -1,0 +1,164 @@
+/* Ноябрь. Ширина листа остаётся той же при перелистывании. */
+body:has(.nv-open) #app { visibility:hidden }
+.stop.nv.album.is-night:not(.on-photo):not(.is-fog) {
+  background-image:linear-gradient(#e2e1ec,#fff9f0 28%,#fcf8ef 64%,#fff5eb);
+}
+.stop.nv .stop__grain { display:none }
+.stop.nv.album .nv-page .slip { background:#fffaf2; box-shadow:0 4px 6px -4px #67442840 }
+.stop.nv.album .nv-page .slip.her { background:#fdf0e9 }
+.nv-start { top:calc(var(--safe-t) + 77px); bottom:calc(var(--safe-b) + 74px) }
+.nv-start > .season-art { display:none }
+.nv-page {
+  width:100%; max-width:410px; min-height:100%; margin:auto; padding:6px 0 10px;
+  display:flex; flex-direction:column; justify-content:center; gap:clamp(10px,1.55svh,17px);
+}
+.nv-page > * { flex:none }
+.nv-page .page__date { text-align:center; margin:0 }
+.nv-page .slips { gap:17px }
+.nv-page .slip { max-width:100%; padding:12px 14px }
+.nv-page .slip__who { margin-bottom:5px }
+.nv-page .slip__text { font-size:clamp(17px,4.75vw,20px); line-height:1.3 }
+.nv-near,.nv-move { gap:16px; padding-block:8px 20px }
+.nv-move { gap:20px; padding-bottom:34px }
+.nv-first .slip__text + .slip__text { margin-top:8px }
+.nv-first .slip__text:last-child, .nv-move .his .slip__text {
+  color:var(--thread-dk); font-size:22px;
+}
+.nv-page .coda { margin:5px auto 0; max-width:100% }
+.nv-page .coda__st { margin-bottom:9px; width:94px }
+.nv-page .coda__t { font-size:clamp(18px,4.95vw,22px); line-height:1.26; color:#5f3040 }
+.nv-near .coda,.nv-move .coda { margin-top:18px }
+.nv-move .coda { margin-top:26px }
+.nv-near .coda__st,.nv-move .coda__st { margin-bottom:15px }
+.nv-near .coda__t,.nv-move .coda__t { line-height:1.38 }
+.nv-art { display:block; width:100%; height:auto }
+.nv-near .nv-sep { display:flex; align-items:center; gap:14px; margin:11px 0 6px }
+.nv-sep::before,.nv-sep::after { content:''; flex:1; height:1px; background:#b68d705c }
+
+.nv-album {
+  background:#fffaef;
+  position:relative; margin:18px 0 0; padding:16px 0 0;
+  border:1px solid #d5b68f7a; border-radius:3px;
+  box-shadow:0 9px 12px -7px #64331e59;
+}
+.nv-album::before {
+  content:''; position:absolute; inset:100% 1px auto; height:5px;
+  background:#fff6e5; border-block:1px solid #dac1a5; border-bottom:3px double #dac1a5;
+  border-radius:0 0 3px 3px;
+}
+.nv-album::after {
+  content:''; pointer-events:none; position:absolute; inset:0 43%;
+  background:linear-gradient(90deg,transparent,#7445162b,transparent);
+}
+.nv-page h2 { font:italic 400 clamp(23px,6.6vw,29px)/1.2 var(--serif); text-align:center; color:#672e38 }
+.nv-album h2 { position:relative; z-index:1; margin-bottom:11px }
+.nv-menu {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:center;
+  margin-top:18px; padding:21px 0; border-top:1px solid #bc926753;
+}
+.nv-menu p {
+  font:italic clamp(15px,4.35vw,19px)/1.65 "Segoe Print","Snell Roundhand",var(--serif); color:#624038; transform:rotate(-2deg);
+  background:linear-gradient(transparent calc(100% - 1px),#ae7c5330 0) 0 0 / 100% 1.65em;
+  margin:0 8px;
+}
+.nv-menu button {
+  justify-self:center; padding:12px 10px; min-height:48px; color:#78273d;
+  font:italic clamp(17px,4.9vw,22px)/1.2 var(--serif);
+  border:1px dashed #b97d6e; border-radius:4px; background:#f6e5d6;
+}
+.nv-menu button span { display:block; margin-top:4px; font:500 12px/1.5 var(--sans); color:#794f42 }
+.nv-menu button span::after { content:'  ↗' }
+.nv-note,.nv-zoom { margin:auto; padding:0; border:0; color:var(--ink); background:#fff8eb }
+.nv-note::backdrop,.nv-zoom::backdrop { background:#211725b8 }
+.nv-note { width:min(94%,420px); height:min(80dvh,700px); border-radius:8px; overflow:hidden }
+.nv-note header { display:flex; align-items:center; justify-content:space-between; padding:6px 6px 6px 18px; font:italic 21px var(--serif); border-bottom:1px dashed #ca967d }
+.nv-note button,.nv-zoom button { width:44px; height:44px; color:#793248; font:26px var(--serif) }
+.nv-note .thread { height:calc(100% - 58px); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; padding:16px 18px 30px }
+.nv-note .msg { opacity:1; flex:none }
+.nv-note .datesep { margin:4px 0 }
+
+.nv-night { text-align:center; gap:14px; padding:13px 0 4px }
+.nv-print {
+  position:relative; z-index:1; align-self:center;
+  width:min(73%,clamp(185px,23.5svh,260px)); padding:7px 7px 8px;
+  transform:rotate(-2deg); background:#fffef9; border:1px solid #bba78a5c;
+  box-shadow:0 1px 2px #65492d26,0 12px 20px -9px #5027114d;
+}
+.nv-print::before {
+  content:''; position:absolute; z-index:1; inset:-9px 30% auto; height:20px;
+  background:repeating-linear-gradient(96deg,#dfba8c80 0 1px,#e6cca7a8 1px 3px);
+  transform:rotate(5deg); pointer-events:none;
+}
+.nv-print button { display:block; position:relative; width:100% }
+.nv-print img,.nv-zoom img { display:block; width:100%; height:auto }
+.nv-print svg {
+  position:absolute; right:6px; bottom:6px; width:28px; padding:4px; border-radius:50%;
+  fill:none; stroke:#fff; stroke-width:1.7; background:#23182699;
+}
+.nv-print figcaption { margin-top:6px; font:italic 16px/1.2 var(--serif); color:#55323c }
+.nv-print time { display:block; font:11.5px/1.3 var(--sans); color:var(--ink-2); margin-top:4px }
+.nv-zoom { width:min(96vw,66dvh,960px); max-width:96vw; padding:6px; touch-action:pinch-zoom }
+.nv-zoom button { position:absolute; top:12px; right:12px; background:#fffaf0eb; border-radius:50% }
+.nv-memory h2 { margin:3px auto 9px }
+.nv-view { position:relative; aspect-ratio:5/2; margin-inline:-6px; pointer-events:none }
+.nv-sky {
+  position:absolute; inset:0; overflow:hidden; background:center/cover url(../media/nov/dawn.webp?v=25);
+  clip-path:polygon(0 3%,12% 1%,26% 3%,35% 1%,49% 2%,72% 0,88% 2%,100% 1%,99% 59%,100% 98%,89% 96%,75% 99%,64% 97%,44% 100%,32% 98%,19% 99%,0 97%,1% 51%);
+}
+.nv-shadow {
+  position:absolute; inset:0;
+  background:linear-gradient(#1b254d,#526093 59%,#333060),center/cover url(../media/nov/dawn.webp?v=25);
+  background-blend-mode:multiply;
+}
+.nv-shadow i {
+  position:absolute; width:7%; aspect-ratio:1; top:17%; left:26%; border-radius:50%;
+  background:#fff2cf; box-shadow:0 0 18px 5px #ffe4c66b;
+}
+.nv-sun {
+  position:absolute; width:6%; aspect-ratio:1; left:60%; top:35%; border-radius:50%;
+  background:#fffad9; box-shadow:0 0 25px 12px #fff6aeab; opacity:0;
+}
+.nv-view svg { position:absolute; inset:0; width:100%; overflow:visible }
+.nv-result { display:grid; place-items:center; margin:12px auto 0; min-height:106px }
+.nv-recall {
+  min-height:48px; padding:10px 24px; background:#852e43; color:#fff9ef;
+  border-radius:30px; font:italic 21px var(--serif); box-shadow:0 6px 15px -9px #5c182b;
+}
+.nv-hours p:first-child { font:30px/1.15 var(--serif); color:#77273a; font-variant-numeric:lining-nums tabular-nums }
+.nv-hours > time { display:block; margin-top:5px; font:15px/1.4 var(--sans); color:#545263 }
+.nv-hours .coda { margin-top:8px }
+.is-dawn .nv-shadow { opacity:0 }
+.is-dawn .nv-sun { opacity:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .is-dawn .nv-shadow { transition:opacity 3.6s .35s ease-in-out }
+  .is-dawn .nv-shadow i { transform:translate(65%,75%); transition:transform 3s ease-in }
+  .is-dawn .nv-sun { animation:nv-rise 2s 1.9s ease-out backwards }
+  @keyframes nv-rise { from { opacity:0; transform:translateY(95%) } }
+}
+@media(max-width:360px) {
+  .nv-menu p { font-size:14px }
+  .nv-menu button { padding:8px 6px }
+  .nv-print time { font-size:11px }
+}
+@media(max-height:650px) {
+  .nv-plans { top:calc(var(--safe-t) + 77px); bottom:calc(var(--safe-b) + 74px) }
+  .nv-move { gap:16px; padding-bottom:25px }
+  .nv-near .nv-sep { margin:7px 0 3px }
+  .nv .nov3__call .hoop { bottom:-54px }
+}
+
+.nv-hours { width:100% }
+.nv-hours .coda__t { font-size:clamp(17px,4.6vw,21px) }
+.nv .hoop::before,.nv-crop { position:absolute; inset:0; margin:auto; aspect-ratio:1 }
+.nv .hoop::before { content:''; width:82%; border-radius:50%; background:#2a3442 }
+/* Кадр и обод уменьшаются вместе. Маска остаётся неподвижной при воспроизведении. */
+.nv-crop {
+  width:min(73.6%,151px); overflow:hidden; transform:translateZ(0);
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 98%,transparent);
+  mask-image:radial-gradient(circle closest-side,#000 98%,transparent);
+}
+.nv-crop .hoop__v {
+  width:calc(100% / .92); height:auto; aspect-ratio:1; clip-path:none; border-radius:0;
+}
+.nv .nov3__call .hoop__hit:empty { width:min(72%,148px) }
+.nov3__m .page__date { margin-bottom:15px }

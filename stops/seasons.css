@@ -1,0 +1,93 @@
+/* Светлые страницы, вечерний свет и оживающие иллюстрации */
+.stop.album, .stop.album.is-night:not(.on-photo):not(.is-fog) {
+  --ink:#283344; --ink-2:#515969; --ink-3:#646473; --ink-4:#c0ae9a;
+  --snow:#fdf8ef; --snow-2:#f2e9dc; --thread:#a13449; --thread-dk:#852339;
+  --slip:#fffdf8; --slip-edge:#ded4c6;
+  background-color:#fcf8f0;
+  background-image:linear-gradient(180deg,#ffffff8a,#fff9f0e8 27%,#fcf8ef 64%,#fffaf2c9),linear-gradient(155deg,var(--sky-tint),var(--sun-tint));
+  transition:background-color .45s;
+}
+.stop.album.is-night .stop__grain { mix-blend-mode:multiply; opacity:.34; }
+body:has(.stop.album) .bgm svg { stroke:#293546; filter:none; }
+body:has(.stop.album) .bgm .bgm__head { fill:#293546; }
+.stop.album .stop__title { font:italic 20px/1.1 var(--serif); color:#632f3c; }
+.stop.album .stop__steps { margin-top:0; }
+.stop.album .stop__steps li:only-child::after { background:#a67240; border:0; }
+.stop:is(.album,.jan-arrival) .btn-next { color:#fffaf0; background:#872c40; box-shadow:inset 0 0 0 1px #e6bc8e99,0 7px 12px -8px #61243985; }
+.stop:is(.album,.jan-arrival) .btn-next::after { content:' →'; margin-left:6px; }
+.stop.album .page__h { font-size:clamp(28px,8.5vw,39px); line-height:1.09; margin-block:10px 24px; color:#363244; }
+.stop.album .page__date { color:#834455; line-height:1.35; font-size:11.5px; font-weight:600; }
+.stop.album .slip,.stop.album .thread > .msg {
+  border-color:#80675030; box-shadow:0 10px 18px -14px #67442857,0 1px 3px #4e33160c;
+  border-radius:3px; background:linear-gradient(113deg,#fffdfa,#f6f0e4);
+}
+.stop.album .slip.her,.stop.album .thread > .msg.her { background:linear-gradient(113deg,#fffaf5,#f9eae3); }
+.stop.album .slip__who,.stop.album .msg__who { font-size:11px; font-weight:600; }
+.stop.album .slip::after,.stop.album .slip::before { height:10px; top:-5px; }
+.stop.album .datesep { font:italic 16px/1.45 var(--serif); color:#744b42; }
+.stop.album .fc-night { background:linear-gradient(#e9e3eb,#fff6e8); }
+.stop.album .nov3__lead { margin-bottom:15px; }
+.season-art { display:block; position:relative; margin:0 auto 17px; width:100%; max-width:440px; overflow:visible; pointer-events:none; }
+#postmark { transform-origin:50% 20%; }
+@media(prefers-reduced-motion:no-preference) {
+ .season-art { animation:unfold 1.2s cubic-bezier(.25,.65,.3,1) both; }
+ .season-art .season-thread { stroke-dasharray:1; animation:stitch-page 1.9s .4s ease-in-out both; }
+ .season-art .cloud { animation:drift 18s ease-in-out infinite alternate; }
+ .season-art .flake { animation:soft-snow 6s linear infinite; }
+ .season-art .window-light { animation:lamplight 3.8s ease-in-out infinite alternate; }
+ .season-art .birds { animation:soar 12s ease-in-out infinite alternate; }
+ .season-art .smoke { animation:chimney 4s ease-out infinite; }
+ .season-sun { animation:sunrise 2.8s ease-out both; }
+ #postmark > svg { animation:press-stamp .68s cubic-bezier(.18,.75,.3,1) both; }
+ .stop:is(.album,.jan-arrival) .btn-next::after { display:inline-block; animation:lead 2s .6s ease-in-out 2; }
+ .stop.album .stop__steps li.is-current::after { animation:thread-beat .9s ease-out; }
+ @keyframes unfold { from {opacity:0;clip-path:inset(0 48%)} to {opacity:1;clip-path:inset(-5%)} }
+ @keyframes stitch-page { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+ @keyframes drift { from {transform:translateX(-22px)} to {transform:translateX(26px)} }
+ @keyframes soft-snow { from {transform:translate(3px,-12px);opacity:0} 35%,75% {opacity:.95} to {transform:translate(-5px,19px);opacity:0} }
+ @keyframes sunrise { from {transform:translateY(26px)} }
+ @keyframes lamplight { from {opacity:.66} to {opacity:1} }
+ @keyframes chimney { from {opacity:0;transform:translate(0,5px)} 30% {opacity:.75} to {opacity:0;transform:translate(6px,-10px)} }
+ @keyframes soar { to {transform:translate(36px,-12px)} }
+ @keyframes press-stamp { from {opacity:0;transform:translateY(-8px) rotate(-13deg) scale(1.24)} 72% {opacity:1;transform:scale(.97)} to {transform:none} }
+ @keyframes lead { 50% {transform:translateX(4px)} }
+ @keyframes thread-beat { 0% {box-shadow:0 0 0 0 #ac394963} 100% {box-shadow:0 0 0 12px transparent} }
+}
+
+.dec__draft { background:linear-gradient(90deg,#a13649,#b44c58) left bottom / calc(100% * var(--typed,0)) 2px no-repeat,#fffbf2; border-radius:5px; transition:background-size .16s; }
+.dec__hint { white-space:normal; height:auto; text-wrap:balance; }
+.fogwalk__count::after { content:''; display:block; margin:15px auto 0; width:124px; height:2px; background:linear-gradient(#8f3a4d,#8f3a4d) left center / calc(100% * var(--silence,0)) 100% no-repeat,#8091a54d; }
+.oct__page.diary { background-color:#fffcf2; border-color:#cdb48a; }
+.oct__page .cal__d.is-booked { background:#912944; color:#fff9ed; }
+.oct__page .cal__d.is-booked::after { content:''; position:absolute; inset:-3px; border:1px dashed #9c3d4c; border-radius:50%; }
+@media(prefers-reduced-motion:no-preference) {
+ .season-art .paper-letter { animation:float-letter 5s ease-in-out infinite alternate; }
+ .season-art .petal { animation:petals 8s linear infinite; }
+ .oct__page .cal__d.is-target:not(.is-booked) { animation:thread-beat 2.4s 2s 3; }
+ @keyframes float-letter { to { translate:10px -8px; } }
+ @keyframes petals { from { translate:-10px -14px; opacity:0 } 35%,75% { opacity:1 } to { translate:15px 20px; opacity:0 } }
+}
+
+/* Печать содержит ту же марку, что и карточка на карте. */
+.month-seal {
+  position:fixed; z-index:21; pointer-events:none; width:min(48vw,31vh,196px); aspect-ratio:1;
+  translate:-50% -50%; border-radius:50%; overflow:hidden;
+  background:radial-gradient(ellipse at 38% 30%,#fffcf5,#f5eddb 82%,#dbc59e);
+  box-shadow:0 0 0 1px #926b40,0 16px 32px -12px #50351b63;
+}
+.month-seal .seal-rim { position:absolute; inset:0; width:100%; height:100%; }
+.seal-print { position:absolute; width:48%; top:21%; left:26%; transform:rotate(-6deg); filter:drop-shadow(0 3px 2px #50351836); }
+.seal-print > svg { display:block; width:100%; }
+.seal-print svg svg { width:66px; height:66px; }
+.mk-stop.is-open .mk-sew { z-index:1; }
+#thread .th-rope__base,.th-paper .th-rope__base { stroke-width:3.1; }
+.th-rope .th-rope__ply { stroke-width:1.55; stroke-dasharray:1.6 2.8; opacity:.66; }
+.th-rope .th-rope__hi { stroke-width:.9; stroke-dasharray:1.5 2.9; transform:translateY(-.45px); }
+@media(prefers-reduced-motion:no-preference) {
+ .seal-rim { animation:rim-turn .83s ease-out both; }
+ .seal-print { animation:seal-settle .52s .26s ease-out both; }
+ @keyframes rim-turn { from { transform:rotate(-84deg) } }
+ @keyframes seal-settle { from { transform:rotate(14deg) scale(.8); opacity:0 } to { transform:rotate(-6deg); opacity:1 } }
+}
+
+.month-seal.returning .seal-rim,.month-seal.returning .seal-print { animation:none; }

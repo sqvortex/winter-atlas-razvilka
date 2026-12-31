@@ -1,0 +1,193 @@
+/* Июнь. Каждый лист помещается в одну область чтения атласа. */
+.stop.album.june {
+  background-image: radial-gradient(ellipse at 50% 32%, #fffef6 0%, transparent 64%),
+    linear-gradient(165deg, #f8efdb, #fbf8ee 58%, #efe6d5);
+}
+.june .scene__pad {
+  top: calc(var(--safe-t) + 72px);
+  bottom: calc(var(--safe-b) + 74px);
+  padding-inline: max(19px, env(safe-area-inset-left), env(safe-area-inset-right));
+  overflow-x: hidden;
+  container-type: size;
+}
+.jun-leaf {
+  max-width: 410px;
+  min-height: 100%;
+  margin: auto;
+  padding: 5px 0 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 12px;
+}
+.jun-leaf > * { flex: none; }
+.jun-mc { gap: 9px; }
+.jun-mc .slip { padding-block: 6px; }
+.jun-leaf header { text-align: center; }
+.jun-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #885338;
+  font: 600 11px/1.35 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.jun-date::before, .jun-date::after {
+  content: "";
+  width: 42px;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, #b48a54) left center / 100% 1px no-repeat,
+    radial-gradient(circle at calc(100% - 3px), #b48a54 2px, transparent 2.5px);
+}
+.jun-date::after { transform: scaleX(-1); }
+.jun-leaf h2 {
+  margin-top: 5px;
+  font: 400 clamp(27px, 8.6vw, 40px)/1.07 var(--serif);
+  color: #392d32;
+  letter-spacing: -.025em;
+}
+.jun-intro, .jun-end {
+  text-align: center;
+  text-wrap: balance;
+  font: 400 clamp(17px, 4.65vw, 20px)/1.27 var(--serif);
+}
+.jun-end {
+  color: var(--thread-dk);
+  font-size: clamp(19px, 5.25vw, 23px);
+  line-height: 1.17;
+  font-style: italic;
+}
+.jun-end::before {
+  content: "✦";
+  display: block;
+  width: 106px;
+  margin: 0 auto 6px;
+  font: 14px/1 var(--serif);
+  color: #a3713c;
+  background: linear-gradient(90deg, transparent, #b89461 38%, transparent 38% 62%, #b89461 62%, transparent) center / 100% 1px no-repeat;
+}
+.jun-leaf .slips { gap: 11px; margin: 3px 4px; }
+.jun-leaf .slip { opacity: 1; padding: 7px 12px; max-width: 95%; }
+.stop.june.album .scene .slip__who { font-size: 11px; letter-spacing: .075em; margin-bottom: 3px; }
+.jun-leaf .slip__text { font-size: clamp(17px, 4.7vw, 20px); line-height: 1.18; }
+.jun-windows, .jun-prints { position: relative; width: 100%; margin: 0 auto; }
+.jun-windows img { display: block; width: 100%; height: auto; }
+.jun-stitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+.jun-prints {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 6% 4%;
+  aspect-ratio: 360 / 244;
+  margin-block: 4px 0;
+  max-width: 348px;
+}
+.jun-house .jun-prints {
+  aspect-ratio: 360 / 270;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 71% 23%;
+  column-gap: 2%;
+}
+.jun-print {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #fffdf6;
+  border: 1px solid #9a76483d;
+  box-shadow: 0 5px 9px -5px #53361861, 0 1px 2px #4e391833;
+  transform: rotate(-2.2deg);
+  touch-action: pan-y pinch-zoom;
+}
+.jun-print:nth-child(2) { transform: rotate(2deg); }
+.jun-print:nth-child(3) { transform: rotate(1.6deg); }
+.jun-print:nth-child(4) { transform: rotate(-1.6deg); }
+.jun-print:nth-child(5) { transform: rotate(2.6deg); }
+.jun-house .jun-print:first-child {
+  grid-column: 1 / -1;
+  width: 97%;
+  justify-self: center;
+  transform: rotate(-1deg);
+}
+.jun-house .jun-print:first-child::before {
+  content: "";
+  position: absolute;
+  width: 23%;
+  height: 9%;
+  top: -4%;
+  left: 39%;
+  transform: rotate(4deg);
+  background: #e4c894b8;
+  z-index: 1;
+}
+.jun-print img, .jun-veil {
+  position: absolute;
+  inset: 5% 3% auto;
+  width: 94%;
+  height: 83%;
+  object-fit: contain;
+}
+.jun-house .jun-print:first-child img { inset: 4% 2% auto; width: 96%; height: 87%; }
+.jun-veil { display: block; color: #628078; background: linear-gradient(#a6c8ce,#fce0ac 70%); }
+.jun-print:nth-child(2) .jun-veil { color: #916052; background: linear-gradient(#e0a780,#ffe4a8 72%); }
+.jun-print:nth-child(3) .jun-veil { color: #665c76; background: linear-gradient(#aca4c2,#f4c5ae 70%); }
+.jun-print:nth-child(4) .jun-veil { color: #40596b; background: linear-gradient(#7194ad,#dcc6bb 70%); }
+.jun-veil svg { width: 100%; height: 100%; display: block; }
+.jun-print:nth-child(even) .jun-veil svg { transform: scaleX(-1); }
+.jun-print.developed .jun-veil { opacity: 0; }
+.jun-print.retry::after {
+  content: "Повторить";
+  display: grid;
+  position: absolute;
+  inset: 4%;
+  place-items: center;
+  color: var(--thread);
+  background: #fffaf0;
+  font: 500 12px var(--sans);
+}
+.jun-hint {
+  font: 400 13px/1.3 var(--sans);
+  color: #664c43;
+  text-align: center;
+  text-wrap: balance;
+  min-height: 2.6em;
+}
+.jun-mc .jun-stitch path:not(.draw) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene.is-active .jun-stitch path { stroke-dasharray: 1; animation: jun-sew 1.25s .2s ease-in-out both; }
+  .scene.is-active .jun-mc .jun-stitch path:not(.draw) { animation: none; }
+  .scene.is-active .jun-mc .jun-stitch path.draw { animation-duration: .7s; }
+  .scene.is-active .jun-end { animation: jun-read .54s .32s ease-out both; }
+  .jun-print .jun-veil { transition: opacity 1s ease-in-out; }
+  .jun-print.developed:not(:first-child) img, .jun-mc .jun-print.developed img { animation: jun-read .88s ease-out; }
+}
+@keyframes jun-read { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jun-sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@container (height < 680px) {
+  .jun-leaf { gap: 8px; padding-block: 4px; }
+  .jun-prints { max-width: 302px; }
+  .jun-leaf .slip { padding-block: 5px; }
+  .jun-leaf .slip__text { font-size: 17px; }
+  .jun-leaf .slips { gap: 9px; }
+  .jun-end { font-size: 19px; }
+  .jun-end::before { margin-bottom: 3px; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .june .scene__pad { top: calc(var(--safe-t) + 66px); bottom: calc(var(--safe-b) + 60px); }
+  .june .stop__foot { padding-bottom: calc(var(--safe-b) + 7px); }
+  .jun-windows, .jun-prints { max-width: 280px; }
+}
+
+.jun-print.restored img, .jun-mc .jun-stitch path.restored { animation: none !important; }

@@ -1,0 +1,124 @@
+.stop .apr__head .page__date{color:#8e3449}
+.stop .apr__diary{margin-top:22px;display:flex;flex-direction:column;align-items:stretch}
+.stop .apr__why{position:static}
+.stop .apr__rows {
+  columns: 2 140px;
+  column-gap: 12px;
+  padding: 6px 7px;
+  background: #f8f6f0;
+  border: 1px solid #dcd7ce;
+  border-radius: 4px;
+}
+.stop .apr__archive .apr__rows li {
+  break-inside: avoid;
+  height: auto;
+  padding: 5px 0;
+  border-bottom: 1px solid #e5dfd6;
+  font: 400 1.125rem/1.35 var(--serif);
+  color: var(--ink);
+  opacity: 1;
+  white-space: normal;
+  text-wrap: balance;
+}
+.stop .apr__archive .apr__rows li:last-child { border-bottom-color: transparent; }
+.stop .apr__rows li small {
+  position: static;
+  display: block;
+  margin-top: 2px;
+  font: 500 .8125rem/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  color: var(--ink-2);
+}
+.apr__archive summary{cursor:pointer;padding:14px 0;font:500 14px/1.3 var(--sans);color:var(--thread);text-align:center}
+.apr__collage{max-width:380px;margin-inline:auto}
+.aw-pad.scene__pad{padding:0 12px}
+.aw-body{max-width:392px;margin:auto;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:10px 0 12px}
+.aw-body [hidden]{display:none}
+.aw-body .aw-date{margin:0;color:#824056}
+.aw-call,.aw-bottom{display:grid;place-items:center;width:100%;position:relative;text-align:center}
+.aw-call{min-height:82px}
+.aw-call,.aw-invite{font:italic 400 clamp(20px,5.6vw,24px)/1.32 var(--serif)}
+.aw-intro span,.aw-invite span{display:inline-block}
+.aw-intro span:nth-child(2),.aw-intro span:last-child,.aw-invite span+span{color:#902e48;margin-left:.15em}
+.aw-reply{width:91%;display:flex;text-align:left;justify-content:space-between;font-size:clamp(17px,5vw,21px)}
+.aw-reply p:last-child{text-align:right;color:#893249}
+.aw-reply p:before{display:block;font:500 11px/1.7 var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.aw-reply p:first-child:before{content:'Влад'}
+.aw-reply p:last-child:before{content:'Лиза'}
+.aw-voice{width:min(94%,330px)}
+.aw-voice .voice__sub{font-size:clamp(16px,4.7vw,20px);color:#322e43}
+.aw-voice .voice__sub .is-said{color:var(--thread)}
+.aw-voice .voice__dur{font-size:12px}
+.aw-voice .voice__btn{background:#fffaf0}
+.aw-frame{width:min(100%,45vh);position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.aw-frame.aw-held{cursor:grabbing}
+.aw-empty .aw-frame{cursor:default}
+.aw-view{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 6px #75453726)}
+.aw-drape{transform-origin:0 0;transform:scaleX(var(--aw-scale,1));opacity:.94}
+.aw-night,.aw-lit,.aw-link{opacity:0}
+.aw-week-later .aw-night{opacity:.42}
+.aw-week-later .aw-lit,.aw-joined .aw-link{opacity:1}
+.aw-string{stroke-dasharray:1;stroke-dashoffset:1}
+.aw-joined .aw-string{stroke-dashoffset:0}
+.aw-bottom{min-height:50px}
+.aw-open,.aw-week{font:500 14px/1.4 var(--sans);min-height:46px;color:#793148;padding:9px 10px}
+.aw-open:before{content:'↔';font:22px/1 var(--serif);display:block;margin-bottom:4px}
+.aw-week{background:#fff9ed;border:1px solid #bf8d7e;padding-inline:24px;border-radius:32px;box-shadow:0 4px 8px #50281512}
+.aw-week:after{content:' →'}
+.aw-invite small{display:block;font:400 12px/1.65 var(--sans);color:#625768}
+.aw-end{font:italic 400 clamp(17px,4.7vw,21px)/1.4 var(--serif);text-align:center;text-wrap:balance;padding:0 8px}
+.aw-end p+p{margin-top:10px}
+.aw-end em{color:var(--thread);white-space:nowrap}
+.aw-active{background:linear-gradient(180deg,#c8c0da80,#feddb680 48%,#fff5d700 94%)}
+@media(prefers-reduced-motion:no-preference){
+ .aw-active{animation:aw-dusk 2s both}
+ .aw-active .aw-intro span,.aw-open,.aw-reply p,.aw-week,.aw-voice,.aw-invite span,.aw-end p{animation:aw-appear .6s both}
+ .aw-active .aw-intro span:nth-child(2){animation-delay:.45s}
+ .aw-active .aw-intro span:nth-of-type(3){animation-delay:.95s}
+ .aw-active .aw-intro span:last-child{animation-delay:1.55s}
+ .aw-open{animation-delay:1.95s}
+ .aw-reply p:last-child,.aw-end p+p{animation-delay:.8s}
+ .aw-invite span+span{animation-delay:.48s}
+ .aw-frame:not(.aw-held) .aw-drape{transition:transform .84s cubic-bezier(.22,.6,.25,1)}
+ .aw-night,.aw-lit{transition:opacity 1.65s ease}
+ .aw-link{transition:opacity .5s}
+ .aw-string{transition:stroke-dashoffset 2.1s cubic-bezier(.53,.04,.26,1)}
+ .aw-steam{animation:aw-steam 3.8s infinite ease-in-out}
+ .aw-petal{animation:aw-petal 7s infinite linear}
+ @keyframes aw-petal{from{transform:translate(-9px,-28px);opacity:0}24%,70%{opacity:.95}50%{transform:translate(14px,31px)}to{transform:translate(4px,79px);opacity:0}}
+ @keyframes aw-steam{0%,100%{opacity:0;transform:translateY(4px)}45%{opacity:.7}100%{transform:translateY(-13px)}}
+ @keyframes aw-appear{from{opacity:0;transform:translateY(6px)}}
+ @keyframes aw-dusk{from{background-color:#fff2da}to{background-color:transparent}}
+}
+@media(max-height:710px){
+ .aw-body{gap:4px;padding-block:2px 6px}
+ .aw-call{min-height:68px}
+ .aw-frame{width:min(98%,41vh)}
+ .aw-end{font-size:16px;line-height:1.3}
+}
+.stop .apr__collage{height:clamp(210px,72vw,296px);margin-top:24px}
+.stop .apr__p2{top:26%}
+.stop .apr__archive{order:2}
+.aw-intro span:nth-of-type(even)::before,.aw-invite span+span::before{content:'·';color:#b57560;margin-right:.45em;font-style:normal}
+.aw-body{height:100%;min-height:0}
+.aw-body>*{flex:none}
+.aw-body .aw-frame{flex:0 1 auto;min-height:155px;aspect-ratio:360/334}
+.aw-view{position:absolute;inset:0;height:100%}
+.aw-bottom{min-height:54px}
+.aw-call{min-height:76px}
+.aw-week-later .aw-call{min-height:58px}
+.aw-end{font-size:clamp(16px,4.6vw,19px);line-height:1.32}
+.aw-end p+p{margin-top:7px}
+.aw-joined .aw-end:not([hidden]){overflow:hidden;animation:aw-room 1s ease-in-out both}
+@keyframes aw-room{from{max-height:0}to{max-height:160px}}
+@media(prefers-reduced-motion:reduce){
+ .aw-joined .aw-end:not([hidden]){animation:none}
+}
+@media(max-height:710px){
+ .aw-week-later .aw-call{min-height:50px}
+ .aw-bottom{min-height:45px}
+ .aw-end{font-size:16px;line-height:1.24;padding-inline:0}
+ .aw-invite{font-size:18px}
+ .aw-voice .voice__sub{font-size:16px}
+}

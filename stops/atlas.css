@@ -1,0 +1,178 @@
+/* Почтовый атлас. Элементы, общие для обложки, карты и остановок. */
+:root {
+  --snow: #f6f3eb;
+  --snow-2: #e6e5dc;
+  --water: #c1d6dc;
+  --ink: #192f42;
+  --ink-2: #455e6a;
+  --ink-3: #68787d;
+  --ink-4: #b6bbb7;
+  --thread: #ac243e;
+  --thread-dk: #8d1d37;
+  --brass: #a97c4b;
+  --serif: "Old Standard TT", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --paper: radial-gradient(ellipse at 42% 28%, #fffdf6aa 10%, transparent 58%),
+    linear-gradient(126deg, #f8f6ec, #efece2 53%, #f8f3e7);
+}
+#lock, #intro, .card__inner, .stop:not(.is-night):not(.is-fog):not(.on-photo), .fn-bridge { background-image: var(--paper); }
+#lock::before, #intro::before, .fn-bridge::before {
+  content: ""; pointer-events: none; position: absolute; inset: 0;
+  background: url(../media/spruce.svg) left -16px top -14px / min(34%,170px) auto no-repeat;
+}
+#lock::after, #intro::after, .fn-bridge::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0; transform: rotate(180deg);
+  background: url(../media/spruce.svg) left -18px top -16px / min(31%,145px) auto no-repeat;
+}
+.lk-neat,.in-neat { stroke:#967341; stroke-width:.9; }
+.lk-neat--in,.in-neat--in { stroke:#af9367; stroke-width:.6; }
+.lk-kicker,.in-kicker { font:600 11px/1.2 var(--sans); text-transform:uppercase; letter-spacing:.22em; color:#75522e; }
+.lk-kicker::before, .in-kicker::before, .lk-kicker::after, .in-kicker::after { content:"✦"; color:var(--brass); margin:0 9px; }
+.lk-q { text-wrap:balance; line-height:1.13; }
+.lk-q em, .in-h em { color:var(--thread); }
+.lk-bezel { fill:url(#brass); stroke:#674f37; }
+.lk-bezel-in { fill:#18374a; stroke:#fff0c1; }
+.lk-cd,.lk-cd--n { fill:#ffefcd; font-weight:700; font-style:normal; }
+.lk-cd--n { fill:#ffad94; }
+.lk-tick { stroke:#c8b994; }
+.lk-tick--m { stroke:#ffe5a7; stroke-width:1.5; }
+.lk-cap { fill:url(#brass); }
+.lk-word::before { border-radius:5px; background:#fffdf5; border-color:#c3b59b; box-shadow:inset 0 0 0 3px #fffdf5, inset 0 0 0 4px #ebe3d5,0 6px 16px -11px #4937267d; }
+.lk-word::after { border-bottom:1px dashed #b49b7b; }
+.lk-ph { color:#666e70; }
+.lk-btn,.in-go,.btn-start,.btn-next,.card__open,.fn-btn,.fn-sheet-close {
+  letter-spacing:.012em;
+  min-height:46px;
+  transition:filter .2s, box-shadow .2s;
+}
+.lk-btn,.in-go,.btn-start,.btn-next,.card__open {
+  box-shadow: inset 0 0 0 1px #fcdb9f59, 0 6px 12px -8px #131c2caa;
+}
+button:active { filter:brightness(.91); }
+.in-card { background:#fffdf6; }
+.in-hi { font-size:clamp(24px,7.6vw,34px); }
+.in-coords { color:#586974; font-size:12px; }
+.in-hint { font:italic 18px/1.3 var(--serif); }
+.in-env-side { fill:#efe4d0; }
+.in-env-side--r { fill:#e7d9c0; }
+.in-env-bottom { fill:#f9f0df; }
+.in-flap { fill:#f5e9d3; }
+.in-pm { stroke:#5d4431; opacity:.78; }
+.in-from { font-size:13px; letter-spacing:.35px; }
+.in-to { fill:#1f354a; font-size:28px; }
+.cut { stroke:#fff2d5; fill:none; }
+#intro .in-stamp-g svg { position:static; width:58px; height:70px; overflow:hidden; }
+#intro .in-stamp-g svg svg { width:66px; height:66px; }
+.atlas-stamp svg svg { width:66px; height:66px; overflow:hidden; }
+#thread .th-rope__base,.th-paper .th-rope__base { stroke-width:3; }
+.th-rope__hi { stroke-width:.88; }
+.th-rope__ply { stroke-width:1.3; }
+#map .border { stroke:#41596b; stroke-width:1.2; }
+#map .border-halo { stroke:#809bad; opacity:.25; }
+#map .river { stroke:#7395a4; }
+#map .neat { stroke:#95764c; }
+#map .region { stroke:#a4a9a4; }
+#map .plan { stroke:#76685d; }
+#map .thread-shadow { opacity:.26; }
+.in-go { width:202px; margin-left:-101px; padding-inline:0; }
+#app.is-overview::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; box-shadow:inset 0 0 65px #99651d13; }
+.intro__title { line-height:.97; font-size:clamp(36px,min(13.4vw,8vh),72px); letter-spacing:-.03em; }
+.intro__title em { font-weight:400; color:var(--thread-dk); }
+.intro__sub { margin-top:12px; font-size:13px; letter-spacing:.04em; }
+.scale__bar { margin-top:3px; }
+.scale__num { font-variant-numeric:lining-nums; }
+.scale__unit { color:var(--thread-dk); }
+.scale__cap { font-size:13px; }
+.lb-month { font-size:15px; }
+#app.is-travel .btn-overview { background:#fbf8efd9; border:1px solid #876d403d; border-radius:50%; }
+.card__inner {
+  position:relative; border-color:#9c8258; outline-color:#cbb99c;
+  box-shadow:0 12px 26px -12px #20344855, 0 1px 3px #59401d33;
+  padding:21px 19px 15px;
+}
+#postmark { position:absolute; width:74px; top:19px; right:22px; transform:rotate(5deg); filter:drop-shadow(0 1.5px 1.7px #694d2a4d); pointer-events:none; }
+#postmark svg { display:block; }
+.card__month,.card__name { margin-inline:5px 87px; text-align:left; }
+.card__month { font-size:12px; font-weight:600; letter-spacing:.07em; line-height:1.3; text-transform:uppercase; }
+.card__name { margin-top:6px; min-height:65px; font-size:clamp(21px,6.35vw,27px); line-height:1.12; text-wrap:pretty; justify-content:flex-start; }
+.card__open { width:calc(100% - 8px); margin-top:12px; background:var(--thread-dk); font-size:15px; }
+.card__nav { margin-top:7px; }
+.card__count { margin-top:0; color:var(--ink-2); letter-spacing:.07em; font-size:11.5px; }
+.knots li.is-current button::after { background:var(--thread); box-shadow:0 0 0 2px var(--snow), 0 0 0 2.7px var(--thread); transform:scale(1.05); }
+.knots li.is-current.is-fog button::after { background:#617686; box-shadow:0 0 0 2px var(--snow), 0 0 0 2.7px #617686; }
+@media(max-height:620px) {
+  .intro { top:calc(var(--safe-t) + 32px); }
+  .legend { bottom:calc(var(--safe-b) + 25px); gap:13px; }
+  .scale__num { font-size:38px; }
+  .scale__bar { margin-bottom:2px; }
+  .card__inner { padding-block:16px 10px; }
+  .card__name { font-size:21px; min-height:58px; }
+  #postmark { width:61px; top:15px; }
+  .card__open { margin-top:6px; }
+  .card__nav { margin-top:3px; }
+  .in-head { top:calc(var(--safe-t) + 55px); }
+  .in-coords { bottom:calc(var(--safe-b) + 25px); font-size:11px; }
+  .in-hint { font-size:16px; }
+  .lk-q { margin-top:9px; font-size:22px; }
+  #lock::before,#intro::before { background-size:26% auto; }
+}
+@media(max-width:355px) {
+  .card__month,.card__name { margin-right:73px; }
+  .card__month { font-size:11px; }
+  #postmark { width:58px; right:17px; }
+  .in-go { white-space:nowrap; padding-inline:21px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::after,*::before { scroll-behavior:auto !important; }
+}
+
+/* Листы дорожного альбома */
+.stop:not(.is-night) { --slip:#fffdf6; --slip-edge:#ded4c1; }
+.stop.is-night:not(.on-photo):not(.is-fog), #finale.is-night {
+  background-image:radial-gradient(ellipse at 38% 36%,#233854 0%,#152236 52%,#0d1624 100%);
+}
+.stop.is-night { --slip:#202e40; --slip-edge:#3e4b59; }
+.stop__steps li:only-child::before { left:26%; right:26%; background:linear-gradient(90deg,transparent,#ae9365,transparent); }
+.stop__steps li:only-child::after { border-radius:0; transform:rotate(45deg); background:var(--thread); box-shadow:0 0 0 2px var(--snow); }
+.stop .page__h { text-wrap:balance; }
+.stop .slip { box-shadow:0 14px 21px -19px #020d20b0,0 1px 2px #39230c13; }
+.bday .bx { cursor:pointer; touch-action:manipulation; }
+.jun-viewer[open] { position:fixed; inset:0; margin:auto; border:0; padding:0; width:100%; max-width:760px; background:transparent; color:white; }
+.jun-viewer::backdrop { background:#09121ef5; }
+.jun-viewer img { display:block; width:100%; max-height:72vh; object-fit:contain; }
+.jun-viewer button { display:block; margin:0 auto 16px; padding:14px 24px; color:#142237; font:500 15px var(--sans); background:#fffaf0; border:0; border-radius:28px; }
+/* Небесный атлас */
+.sky-dial { stroke:#deb97d; opacity:.65; }
+.sky-glint { fill:#fff0c8; opacity:.72; }
+.fn-ray { fill:#adbed0; opacity:.55; transition:fill .55s,opacity .55s; }
+.fn-mstar.is-lit .fn-ray { fill:#ffe4a8; opacity:1; }
+.fn-mstar .fn-mlab { font-size:14px; fill:#d3ddeb; paint-order:stroke; stroke:#152236; stroke-width:3px; opacity:1; }
+.fn-mstar.is-lit .fn-mlab { fill:#ffe3ab; }
+.fn-mstar.is-fog .fn-mlab { fill:#b4c5d6; }
+#finale .fn-sheet, #fork .fn-sheet {
+  background: 
+    repeating-linear-gradient(#a32940 0 6px, transparent 6px 11px) 20px 0 / 1px 100% no-repeat,#fcf8ef;
+  background-attachment:local;
+}
+.fn-sheet::before, #finale .fn-sheet::before {
+  top:0; right:0; bottom:auto; left:auto; width:24%; aspect-ratio:1; border:none;
+  background:url(../media/spruce.svg) top left / contain no-repeat;
+  transform:scaleX(-1); pointer-events:none;
+}
+@media(max-width:355px) {
+  #finale .fn-sheet { padding:34px 18px calc(var(--safe-b) + 32px) 35px; }
+  #finale .fn-sheet p:not(.fn-hi):not(.fn-sign) { font-size:19px; line-height:1.55; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .sky-glint { animation:atlas-glint 5s ease-in-out infinite alternate; }
+  .sky-glint:nth-child(odd) { animation-delay:-3s; }
+  @keyframes atlas-glint { from {opacity:.25} to {opacity:.9} }
+}
+
+#finale.is-night .fn-baste { stroke:#ffb6a3; stroke-width:1.75; }
+#finale.is-night .fn-btn { border-color:#deb77d; color:#fff1d9; }
+
+.fn-print img[src$="sviter.jpg"] { object-position:50% 0%; }
+
+#finale:not(.is-night) .fn-mlab { fill:#30435a; stroke:#f6f3eb; }
+#finale:not(.is-night) .sky-glint, #finale:not(.is-night) .fn-ray { fill:#526981; }
